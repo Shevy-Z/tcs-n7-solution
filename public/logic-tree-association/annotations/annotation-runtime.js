@@ -275,7 +275,8 @@
       createView(mode, root); viewKey = key;
     }
     var items = getAnnotations(), titleText = option('pageTitle') || '本页交互与规则';
-    var signature = JSON.stringify([items, titleText, option('editable')]);
+    var introTitle = option('introTitle') || '调整逻辑', introPoints = option('introPoints');
+    var signature = JSON.stringify([items, titleText, option('editable'), introTitle, introPoints]);
     if (signature !== panelSignature) {
       annotationPanel.innerHTML = '';
       var header = document.createElement('div'); header.className = 'anno-panel-header';
@@ -289,6 +290,15 @@
         header.appendChild(close);
       }
       annotationPanel.appendChild(header);
+      if (Array.isArray(introPoints) && introPoints.length) {
+        var intro = document.createElement('section'); intro.className = 'anno-intro';
+        var introHeading = document.createElement('h3'); introHeading.textContent = introTitle; intro.appendChild(introHeading);
+        var introList = document.createElement('ol');
+        introPoints.forEach(function (point) {
+          var entry = document.createElement('li'); entry.textContent = point; introList.appendChild(entry);
+        });
+        intro.appendChild(introList); annotationPanel.appendChild(intro);
+      }
       var list = document.createElement('ol'); list.className = 'anno-note-list';
       items.forEach(function (anno, index) { list.appendChild(createNote(anno, index)); });
       annotationPanel.appendChild(list);
