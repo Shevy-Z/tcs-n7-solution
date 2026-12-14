@@ -28,6 +28,11 @@ body.anno-b-collapsed {
   padding: 18px 16px; border-bottom: 1px solid #dce2ea;
 }
 .anno-panel-header h2 { margin: 0; font: 600 16px/1.5 system-ui, sans-serif; }
+.anno-intro { padding: 16px; border-bottom: 1px solid #dce2ea; background: #f8fafc; }
+.anno-intro h3 { margin: 0 0 10px; font: 600 15px/1.5 system-ui, sans-serif; }
+.anno-intro ol { margin: 0; padding-left: 22px; }
+.anno-intro li { margin: 0 0 10px; font-size: 13px; line-height: 1.65; }
+.anno-intro li:last-child { margin-bottom: 0; }
 .anno-note-list { margin: 0; padding: 0; list-style: none; }
 .anno-note { margin: 0; padding: 0 0 12px; border-bottom: 1px solid #e7ebf1; }
 .anno-note > .anno-btn { margin-left: 16px; }
